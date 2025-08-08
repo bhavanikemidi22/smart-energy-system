@@ -1,0 +1,2 @@
+ first change directory  to smart_energy_project
+then to it by using streamlit run app_streamlit.py

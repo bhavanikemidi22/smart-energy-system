@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Energy Monitor</title>
+</head>
+<body>
+  <h1>Smart Energy Monitor</h1>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .status { margin-bottom: 20px; }
+        .energy { font-weight: bold; margin-top: 30px; }
+        .btn { padding: 10px 20px; margin: 5px; font-size: 16px; }
+    </style>
+    {% if person_detected %}
+        <div class="status">
+            <p style="color:green;">Person detected! You can control devices below:</p>
+            <form action="/toggle/light" method="post">
+                <button class="btn" type="submit">Toggle Light (Currently: {{ 'ON' if devices['light'] else 'OFF' }})</button>
+            </form>
+            <form action="/toggle/fan" method="post">
+                <button class="btn" type="submit">Toggle Fan (Currently: {{ 'ON' if devices['fan'] else 'OFF' }})</button>
+            </form>
+            <form action="/toggle/ac" method="post">
+                <button class="btn" type="submit">Toggle AC (Currently: {{ 'ON' if devices['ac'] else 'OFF' }})</button>
+            </form>
+            <form action="/toggle/oven" method="post">
+                <button class="btn" type="submit">Toggle Oven (Currently: {{ 'ON' if devices['oven'] else 'OFF' }})</button>
+            </form>
+            <form action="/toggle/tv" method="post">
+                <button class="btn" type="submit">Toggle TV (Currently: {{ 'ON' if devices['tv'] else 'OFF' }})</button>
+            </form>
+            <form action="/toggle/fridge" method="post">
+                <button class="btn" type="submit">Toggle Fridge (Currently: {{ 'ON' if devices['fridge'] else 'OFF' }})</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="status">
+            <p style="color:red;">No person detected. Device controls are disabled.</p>
+        </div>
+    {% endif %}
+    <div class="energy">
+        <p>Energy Consumed: {{ energy }} kWh</p>
+    </div>
+</body>
+</html>
+</body>
+</html>
